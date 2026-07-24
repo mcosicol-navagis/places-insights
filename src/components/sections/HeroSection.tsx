@@ -1,28 +1,36 @@
 import Image from "next/image";
+import { Icon } from "@iconify/react";
+import StatNumber from "@/components/StatNumber";
+
+const STATS = [
+  { value: "300M+", label: "Global Places" },
+  { value: "70+", label: "Rich Attributes" },
+  { value: "Monthly", label: "Data Updates" },
+];
 
 export default function HeroSection() {
   return (
-    <section className="relative min-h-screen w-full overflow-hidden flex items-center px-6 py-16">
+    <section className="relative min-h-screen w-full overflow-hidden flex flex-col justify-center px-6 py-16">
       {/* Decorative blue glow blob */}
       <div
-        className="absolute top-[20px] -left-[450px] w-[1500px] h-[350px] rounded-full pointer-events-none"
+        className="absolute -bottom-[150px] -inset-x-100 h-[650px] -z-20 pointer-events-none"
         style={{
           background:
-            "radial-gradient(circle, #bdd8f0 0%, #f2f6f8 55%, transparent 70%)",
+            "radial-gradient(ellipse, #bdd8f0 60%, #f2f6f8 60%, transparent 100%)",
           filter: "blur(40px)",
-          opacity: "70%",
+          opacity: "25%",
         }}
       />
 
       <div className="relative z-10 w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         {/* Left column — copy */}
-        <div className="flex flex-col">
+        <div className="flex flex-col" data-aos="fade-right">
           {/* Logos */}
           <div className="flex items-center gap-6 mb-8">
             <Image
               src="/assets/images/gmp.png"
               alt="Google Maps Platform"
-              width={260}
+              width={300}
               height={28}
               className="object-contain"
               priority
@@ -37,37 +45,66 @@ export default function HeroSection() {
           </div>
 
           {/* Heading */}
-          <h1 className="text-4xl md:text-6xl font-bold text-slate-900 leading-none mb-4">
-            Places Insights
+          <h1 className="text-4xl md:text-6xl font-bold text-slate-900 leading-tight mb-6">
+            Power Strategic Decisions With Places Insights
           </h1>
 
           {/* Subheading */}
-          <p className="text-xl font-semibold text-slate-700 mb-10 max-w-lg">
-            Turn location data into decisions. Understand foot traffic,
-            demographics, and market opportunity anywhere in the world.
+          <p className="text-xl font-semibold text-[#424753] mb-10 max-w-lg">
+            Securely combine your internal data with Google&apos;s
+            planetary-scale POI insights
           </p>
 
-          <div>
+          <div className="flex flex-wrap items-center gap-4">
             <a
               href="#"
-              className="inline-block bg-blue-btn text-white font-semibold px-8 py-4 rounded-xl hover:bg-navy-dark transition-colors"
+              className="inline-flex items-center gap-2 bg-blue-btn text-white font-semibold px-8 py-4 rounded-xl hover:bg-navy-dark transition-colors"
             >
               Get Started
+              <Icon icon="mdi:arrow-right" className="text-xl" />
+            </a>
+            <a
+              href="#"
+              className="inline-block border-2 border-blue-btn text-blue-btn font-semibold px-8 py-4 rounded-xl hover:bg-blue-50 transition-colors"
+            >
+              Explore Use Cases
             </a>
           </div>
         </div>
 
         {/* Right column — hero image */}
-        <div className="relative flex justify-center lg:justify-end">
-          <Image
-            src="/assets/images/hero.png"
-            alt="Places Insights"
-            width={800}
-            height={800}
+        <div
+          className="relative flex justify-center lg:justify-end"
+          data-aos="fade-left"
+        >
+          <video
+            style={{ boxShadow: "rgba(100, 100, 111, 0.2) 0px 7px 29px 0px" }}
+            src="/assets/images/Hero_Section.mp4"
+            autoPlay
+            muted
+            loop
+            playsInline
             className="w-full max-w-lg h-auto rounded-3xl object-contain"
-            priority
           />
         </div>
+      </div>
+
+      {/* Stats row */}
+      <div
+        className="relative z-10 w-full  max-w-6xl mx-auto mt-14 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 border border-slate-200 rounded-2xl bg-white/60 overflow-hidden"
+        data-aos="fade-up"
+        data-aos-delay="150"
+        style={{ boxShadow: "rgba(149, 157, 165, 0.2) 0px 8px 24px" }}
+      >
+        {STATS.map((stat) => (
+          <div key={stat.label} className="text-center px-8 py-8">
+            <StatNumber
+              value={stat.value}
+              className="text-3xl md:text-4xl font-bold text-blue-btn mb-2"
+            />
+            <p className="text-slate-500">{stat.label}</p>
+          </div>
+        ))}
       </div>
     </section>
   );
