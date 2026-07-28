@@ -52,20 +52,20 @@ export default function HeroSection() {
           {/* Subheading */}
           <p className="text-xl font-semibold text-[#424753] mb-10 max-w-lg">
             Securely combine your internal data with Google&apos;s
-            planetary-scale POI insights
+            planetary-scale POI insights.
           </p>
 
           <div className="flex flex-wrap items-center gap-4">
             <a
               href="#"
-              className="inline-flex items-center gap-2 bg-blue-btn text-white font-semibold px-8 py-4 rounded-xl hover:bg-navy-dark transition-colors"
+              className="inline-flex items-center gap-2 bg-blue-btn text-white font-semibold px-8 py-4 rounded-xl transition-all duration-300 ease-out hover:bg-navy-dark hover:-translate-y-1 hover:shadow-[0_12px_24px_-8px_rgba(0,88,189,0.5)]"
             >
               Get Started
               <Icon icon="mdi:arrow-right" className="text-xl" />
             </a>
             <a
               href="#"
-              className="inline-block border-2 border-blue-btn text-blue-btn font-semibold px-8 py-4 rounded-xl hover:bg-blue-50 transition-colors"
+              className="inline-block border-2 border-blue-btn bg-white text-blue-btn font-semibold px-8 py-4 rounded-xl transition-all duration-300 ease-out hover:bg-blue-50 hover:-translate-y-1 hover:shadow-[0_12px_24px_-8px_rgba(0,88,189,0.25)]"
             >
               Explore Use Cases
             </a>
@@ -79,7 +79,7 @@ export default function HeroSection() {
         >
           <video
             style={{ boxShadow: "rgba(100, 100, 111, 0.2) 0px 7px 29px 0px" }}
-            src="/assets/images/Hero_Section.mp4"
+            src="/assets/images/Hero_Section.webm"
             autoPlay
             muted
             loop
@@ -91,18 +91,22 @@ export default function HeroSection() {
 
       {/* Stats row */}
       <div
-        className="relative z-10 w-full  max-w-6xl mx-auto mt-14 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 border border-slate-200 rounded-2xl bg-white/60 overflow-hidden"
         data-aos="fade-up"
-        data-aos-delay="150"
+        className="relative z-10 w-full  max-w-6xl mx-auto mt-14 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 border border-slate-200 rounded-2xl bg-white/60 overflow-hidden"
         style={{ boxShadow: "rgba(149, 157, 165, 0.2) 0px 8px 24px" }}
       >
-        {STATS.map((stat) => (
-          <div key={stat.label} className="text-center px-8 py-8">
-            <StatNumber
-              value={stat.value}
-              className="text-3xl md:text-4xl font-bold text-blue-btn mb-2"
-            />
-            <p className="text-slate-500">{stat.label}</p>
+        {STATS.map((stat, i) => (
+          <div
+            key={stat.label}
+            className="text-center px-8 py-8 transition-colors duration-300 hover:bg-blue-50"
+          >
+            <div data-aos="fade-up" data-aos-delay={150 + i * 100}>
+              <StatNumber
+                value={stat.value}
+                className="text-3xl md:text-4xl font-bold text-blue-btn mb-2"
+              />
+              <p className="text-slate-500">{stat.label}</p>
+            </div>
           </div>
         ))}
       </div>

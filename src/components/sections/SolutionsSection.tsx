@@ -4,9 +4,54 @@ import Image from "next/image";
 import { Icon } from "@iconify/react";
 import { useEffect, useRef, useState } from "react";
 
-const SOLUTIONS = [
+type ImageLayer = {
+  src: string;
+  width: number;
+  height: number;
+  className: string;
+  delay?: number;
+};
+
+type Solution = {
+  title: string;
+  subtitle: string;
+  bullets: string[];
+  image?: string;
+  composition?: {
+    main: ImageLayer;
+    overlays: ImageLayer[];
+  };
+};
+
+const SOLUTIONS: Solution[] = [
   {
-    image: "/assets/images/Container2.png",
+    title: "Strategic Site Selection",
+    subtitle:
+      "Stop searching for vacant lots. Start finding thriving ecosystems.",
+    bullets: [
+      "Quantify local demand using custom vibrancy scores and demographic activity.",
+      "Replicate top performing locations by isolating the environmental drivers.",
+      "Optimize infrastructure or asset placement based on proximity to key amenities.",
+    ],
+    composition: {
+      main: {
+        src: "/assets/images/f1.png",
+        width: 512,
+        height: 512,
+        className: "absolute left-[2%] -top-[4%] w-[98%] aspect-square",
+      },
+      overlays: [
+        {
+          src: "/assets/images/f1a.png",
+          width: 1026,
+          height: 479,
+          className: "absolute left-[2%] top-[14%] w-[98%] aspect-[1026/479]",
+          delay: 300,
+        },
+      ],
+    },
+  },
+  {
     title: "Market Research & Competitive Benchmarking",
     subtitle:
       "Analyze your total addressable market without ever leaving the office.",
@@ -15,6 +60,30 @@ const SOLUTIONS = [
       'Audit tenant mix to compare the brand "DNA" of your assets against the competition.',
       "Prioritize expansion by ranking locations based on POI service density.",
     ],
+    composition: {
+      main: {
+        src: "/assets/images/frame2.png",
+        width: 1040,
+        height: 966,
+        className: "absolute inset-0 w-[90%]",
+      },
+      overlays: [
+        {
+          src: "/assets/images/f2a.png",
+          width: 640,
+          height: 220,
+          className: "absolute left-[33%]  top-[23%] w-[67%] aspect-[640/220]",
+          delay: 300,
+        },
+        {
+          src: "/assets/images/f2b.png",
+          width: 640,
+          height: 220,
+          className: "absolute left-[33%] top-[48%] w-[67%] aspect-[640/220]",
+          delay: 500,
+        },
+      ],
+    },
   },
   {
     image: "/assets/images/Container3.png",
@@ -28,7 +97,6 @@ const SOLUTIONS = [
     ],
   },
   {
-    image: "/assets/images/Container4.png",
     title: "Property Valuation & Investment Discovery",
     subtitle:
       "Stop relying on historical pricing. Start uncovering hidden market opportunities.",
@@ -37,9 +105,25 @@ const SOLUTIONS = [
       "Use POI quality signals, like highly rated wellness amenities, to spot early gentrification trends and forecast appreciation.",
       "Quantify the negative impact of aversion factors, like industrial facilities, to accurately price real estate risk.",
     ],
+    composition: {
+      main: {
+        src: "/assets/images/f4.png",
+        width: 1120,
+        height: 966,
+        className: "absolute left-[10%] top-[13%] w-[92%] aspect-[1120/966]",
+      },
+      overlays: [
+        {
+          src: "/assets/images/f4b.png",
+          width: 719,
+          height: 697,
+          className: "absolute left-[1%] top-[24%] w-[70%] aspect-[719/697]",
+          delay: 300,
+        },
+      ],
+    },
   },
   {
-    image: "/assets/images/Container5.png",
     title: "Geomarketing & Advertising",
     subtitle:
       "Analyze market composition to pinpoint high-conversion zones for every campaign.",
@@ -48,6 +132,23 @@ const SOLUTIONS = [
       "Inform media allocation by layering Google's POI density over your internal sales data to find untapped markets.",
       'Tailor localized messaging by aligning your creative content with the specific business "DNA" of each district.',
     ],
+    composition: {
+      main: {
+        src: "/assets/images/f5.png",
+        width: 1040,
+        height: 966,
+        className: "absolute left-[4%] top-[8%] w-[81%] aspect-[1040/966]",
+      },
+      overlays: [
+        {
+          src: "/assets/images/f5b.png",
+          width: 551,
+          height: 513,
+          className: "absolute left-[33%] top-[19%] w-[70%] aspect-[551/513]",
+          delay: 300,
+        },
+      ],
+    },
   },
 ];
 
@@ -65,6 +166,26 @@ export default function SolutionsSection() {
   const lastScrollY = useRef(0);
   const prevScrollY = useRef(0);
   const scrollDirRef = useRef<1 | -1>(1);
+  const sectionSpotRef = useRef<HTMLDivElement>(null);
+  const imageSpotRef = useRef<HTMLDivElement>(null);
+
+  const handleSectionMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    if (sectionSpotRef.current) {
+      sectionSpotRef.current.style.background = `radial-gradient(700px circle at ${x}% ${y}%, #bdd8f0 0%, #f2f6f8 45%, transparent 70%)`;
+    }
+  };
+
+  const handleImageMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    if (imageSpotRef.current) {
+      imageSpotRef.current.style.background = `radial-gradient(420px circle at ${x}% ${y}%, rgba(255,255,255,0.95), rgba(189,216,240,0.5) 40%, transparent 70%)`;
+    }
+  };
 
   const lockScroll = () => {
     if (lockedRef.current) return;
@@ -189,38 +310,133 @@ export default function SolutionsSection() {
   return (
     <section
       ref={sectionRef}
+      onMouseMove={handleSectionMouseMove}
       className="relative overflow-hidden h-[100vh] bg-gradient-to-br from-slate-50 via-white to-blue-50"
     >
       <div
-        className="absolute top-1/2 left-[28%] -translate-x-1/2 -translate-y-1/2 w-[46rem] h-[46rem] rounded-full pointer-events-none"
+        className="animate-drift-1 absolute -top-[10%] -left-[10%] w-[42rem] h-[42rem] rounded-full pointer-events-none"
         style={{
           background:
             "radial-gradient(circle, #bdd8f0 0%, #f2f6f8 55%, transparent 70%)",
+          filter: "blur(60px)",
+          opacity: "60%",
+        }}
+      />
+      <div
+        className="animate-drift-2 absolute -bottom-[15%] -right-[5%] w-[38rem] h-[38rem] rounded-full pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(circle, #dbeafe 0%, #f2f6f8 55%, transparent 70%)",
+          filter: "blur(60px)",
+          opacity: "55%",
+        }}
+      />
+      <div
+        ref={sectionSpotRef}
+        className="absolute inset-0 pointer-events-none transition-[background] duration-300 ease-out"
+        style={{
+          background:
+            "radial-gradient(700px circle at 28% 50%, #bdd8f0 0%, #f2f6f8 45%, transparent 70%)",
           filter: "blur(50px)",
           opacity: "80%",
         }}
       />
 
       <div className="relative max-w-7xl mx-auto h-full grid grid-cols-1 lg:grid-cols-2 gap-16 items-center px-6">
-        {/* Image column — stays in place, content crossfades */}
-        <div className="relative w-full max-w-2xl mx-auto aspect-[6/5]">
-          {SOLUTIONS.map((s, i) => (
-            <div
-              key={s.image}
-              className="absolute inset-0"
-              style={{
-                opacity: i === index ? 1 : 0,
-                transition: "opacity 1s ease",
-              }}
-            >
-              <Image
-                src={s.image}
-                alt={s.title}
-                fill
-                className="object-contain"
-              />
-            </div>
-          ))}
+        {/* Image column — glass panel, stays in place, content crossfades */}
+        <div className="group relative w-full max-w-2xl mx-auto">
+          <div className="absolute -inset-6 rounded-[2.5rem]    transition-all duration-500 ease-out  pointer-events-none" />
+          <div
+            ref={imageSpotRef}
+            className="absolute -inset-6 rounded-[2.5rem] pointer-events-none opacity-0 transition-opacity duration-500 ease-out "
+          />
+          <div
+            className="relative aspect-[11/10]"
+            onMouseMove={handleImageMouseMove}
+          >
+            {SOLUTIONS.map((s, i) => {
+              const active = i === index;
+
+              if (s.composition) {
+                const { main, overlays } = s.composition;
+                return (
+                  <div
+                    key={s.title}
+                    className={`absolute inset-0 ${i == 3 && "-mt-10"}`}
+                  >
+                    <div
+                      className={main.className}
+                      style={{
+                        opacity: active ? 1 : 0,
+                        transform: active
+                          ? "translateY(0) scale(1)"
+                          : "translateY(16px) scale(0.97)",
+                        transition:
+                          "opacity 1.4s ease, transform 1.4s cubic-bezier(0.25,0.1,0.25,1)",
+                        transitionDelay: active
+                          ? `${main.delay || 0}ms`
+                          : "0ms",
+                      }}
+                    >
+                      <Image
+                        src={main.src}
+                        alt={s.title}
+                        width={main.width}
+                        height={main.height}
+                        data-aos="fade-right"
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
+                    {overlays.map((layer) => (
+                      <div
+                        key={layer.src}
+                        className={layer.className}
+                        style={{
+                          opacity: active ? 1 : 0,
+                          transform: active
+                            ? "translateY(0) scale(1)"
+                            : "translateY(16px) scale(0.97)",
+                          transition:
+                            "opacity 1.4s ease, transform 1.4s cubic-bezier(0.25,0.1,0.25,1)",
+                          transitionDelay: active
+                            ? `${layer.delay || 0}ms`
+                            : "0ms",
+                        }}
+                      >
+                        <Image
+                          src={layer.src}
+                          alt=""
+                          width={layer.width}
+                          height={layer.height}
+                          data-aos="fade-right"
+                          data-aos-delay={layer.delay || 0}
+                          className="w-full h-full object-contain opacity-100 rounded-3xl"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                );
+              }
+
+              return (
+                <div
+                  key={s.image}
+                  className="absolute inset-0"
+                  style={{
+                    opacity: active ? 1 : 0,
+                    transition: "opacity 1s ease",
+                  }}
+                >
+                  <Image
+                    src={s.image!}
+                    alt={s.title}
+                    fill
+                    className="object-contain"
+                  />
+                </div>
+              );
+            })}
+          </div>
         </div>
 
         {/* Text column — crossfades between slides */}
@@ -230,7 +446,7 @@ export default function SolutionsSection() {
             return (
               <div
                 key={s.title}
-                className="absolute inset-0"
+                className={`absolute inset-0 ${i == 3 && "-mt-12"}`}
                 style={{
                   opacity: diff === 0 ? 1 : 0,
                   transform: `translateY(${diff * 70}px)`,

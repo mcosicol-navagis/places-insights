@@ -1,13 +1,14 @@
 import { Icon } from "@iconify/react";
+import SpotlightCard from "@/components/SpotlightCard";
 
 const POINTS = [
   {
     icon: "mdi:trending-up",
-    text: "Confidently select sites with the highest ROI potential",
+    text: "Confidently select sites with the highest ROI potential.",
   },
   {
     icon: "mdi:storefront-outline",
-    text: 'Understand "why" some stores thrive while others plateau',
+    text: 'Understand "why" some stores thrive while others plateau.',
   },
   {
     icon: "mdi:chart-bar",
@@ -15,14 +16,14 @@ const POINTS = [
   },
   {
     icon: "ant-design:field-time-outlined",
-    text: 'Shift from "cleaning data" to "finding answers" in minutes',
+    text: 'Shift from "cleaning data" to "finding answers" in minutes.',
   },
 ];
 
 export default function ConvictionSection() {
   return (
     <section
-      className="relative overflow-hidden"
+      className="relative h-screen overflow-hidden"
       style={{
         background: "linear-gradient(135deg, #1E5FC7 0%, #0D2B5C 100%)",
       }}
@@ -41,7 +42,7 @@ export default function ConvictionSection() {
             className="inline-flex items-center gap-2 bg-white/10 text-blue-100 border border-white/20 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-6"
             data-aos="fade-right"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-blue-200" />
+            <span className="w-1.5 h-1.5 rounded-full bg-blue-200 animate-pulse-dot" />
             From Raw Data To Revenue
           </span>
           <h2
@@ -54,7 +55,7 @@ export default function ConvictionSection() {
             <span className="text-blue-200">Zero guesswork.</span>
           </h2>
           <p
-            className="text-lg text-blue-100 mb-10 max-w-md"
+            className="text-xl text-blue-100 mb-10 max-w-md"
             data-aos="fade-right"
             data-aos-delay="200"
           >
@@ -62,30 +63,26 @@ export default function ConvictionSection() {
             data into instant strategy, bridging the gap between your sales
             figures and real-world market context.
           </p>
-          <a
-            href="#"
-            className="inline-flex items-center gap-2 bg-white text-blue-btn font-semibold px-8 py-4 rounded-xl hover:bg-blue-50 transition-colors"
+          <span
+            className="inline-block"
             data-aos="fade-right"
             data-aos-delay="300"
           >
-            Start Building
-            <Icon icon="mdi:arrow-right" className="text-xl" />
-          </a>
+            <button className="inline-flex items-center gap-2 bg-white text-blue-btn font-semibold px-8 py-4 rounded-xl transition-all duration-300 ease-out hover:bg-blue-50 hover:-translate-y-1 hover:shadow-[0_12px_24px_-8px_rgba(0,0,0,0.35)]">
+              Start Building
+              <Icon icon="mdi:arrow-right" className="text-xl" />
+            </button>
+          </span>
         </div>
 
         <div className="grid grid-cols-2 gap-5">
           {POINTS.map((p, i) => (
-            <div
+            <SpotlightCard
               key={p.text}
-              className="rounded-2xl border border-white/10 bg-white/5 p-7  transition-all duration-300 hover:bg-white/10 hover:backdrop-blur-xl  hover:shadow-xl "
-              data-aos="fade-left"
-              data-aos-delay={i * 100}
-            >
-              <div className="w-14 h-14 rounded-xl bg-white/10 flex items-center justify-center mb-8">
-                <Icon icon={p.icon} className="text-white text-2xl" />
-              </div>
-              <p className="text-white/90 text-lg">{p.text}</p>
-            </div>
+              icon={p.icon}
+              text={p.text}
+              delay={i * 100}
+            />
           ))}
         </div>
       </div>

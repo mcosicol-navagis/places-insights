@@ -79,8 +79,8 @@ function MarqueeRow({
               key={`${item}-${i}`}
               className={
                 highlighted
-                  ? "inline-flex items-center whitespace-nowrap rounded-full bg-blue-btn px-6 py-3 font-semibold text-white shadow-sm"
-                  : "inline-flex items-center whitespace-nowrap rounded-full border border-blue-200 bg-white px-6 py-3 font-semibold text-blue-btn"
+                  ? "inline-flex items-center whitespace-nowrap rounded-full bg-blue-btn px-6 py-3 font-roboto-mono font-medium text-white shadow-sm"
+                  : "inline-flex items-center whitespace-nowrap rounded-full border border-blue-200 bg-white px-6 py-3 font-roboto-mono font-semibold text-blue-btn"
               }
             >
               {item}
@@ -94,13 +94,13 @@ function MarqueeRow({
 
 export default function PlaceTypesSection() {
   return (
-    <section className="bg-gradient-to-b from-white to-blue-50 py-32">
+    <section className="bg-gradient-to-b h-screen from-white to-blue-50 py-32">
       <div
         className="max-w-4xl mx-auto text-center px-6 mb-14"
         data-aos="fade-up"
       >
         <span className="inline-flex items-center gap-2 bg-blue-50 text-blue-btn border border-blue-200 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-6">
-          <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
+          <span className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse-dot" />
           Rich Attributes
         </span>
         <h2 className="text-4xl md:text-5xl font-bold mb-6">

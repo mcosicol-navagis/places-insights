@@ -1,6 +1,5 @@
 import HeroSection from "@/components/sections/HeroSection";
 import BenefitsSection from "@/components/sections/BenefitsSection";
-import SiteSelectionSection from "@/components/sections/SiteSelectionSection";
 import PlaceTypesSection from "@/components/sections/PlaceTypesSection";
 import SolutionsSection from "@/components/sections/SolutionsSection";
 import ConvictionSection from "@/components/sections/ConvictionSection";
@@ -13,7 +12,6 @@ export default function HomePage() {
     <>
       <HeroSection />
       <BenefitsSection />
-      <SiteSelectionSection />
       <SolutionsSection />
       <PlaceTypesSection />
       <ConvictionSection />

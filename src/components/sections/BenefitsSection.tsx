@@ -10,7 +10,7 @@ export default function BenefitsSection() {
             data-aos="fade-up"
             className="inline-flex items-center gap-2 bg-blue-50 text-blue-btn border border-blue-200 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-6"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
+            <span className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse-dot" />
             Real-World Context At Scale
           </span>
           <h2
@@ -28,11 +28,10 @@ export default function BenefitsSection() {
 
           <p
             data-aos="fade-up"
-            className="text-black-text text-lg max-w-4xl mx-auto"
+            className="text-black-text text-xl max-w-4xl mx-auto"
           >
-            <span className="font-bold text-black-text">
-              Access Google&apos;s updated Places data for analysis. <br />
-            </span>{" "}
+            Access Google&apos;s updated Places data for analysis. <br />
+            <br />
             Places Insights in BigQuery adds context to analytics, revealing
             success drivers, forecasting revenue, and selecting sites with
             conviction.

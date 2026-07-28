@@ -2,7 +2,7 @@ import { Icon } from "@iconify/react";
 
 const RESOURCES = [
   {
-    video: "/assets/images/Austin_Blog.mp4",
+    video: "/assets/images/Austin_Blog.webm",
     category: "Blog",
     title: "Predicting Real Estate Value in Austin",
     description:
@@ -10,7 +10,7 @@ const RESOURCES = [
     cta: "Read the Blog",
   },
   {
-    video: "/assets/images/Hero_Section.mp4",
+    video: "/assets/images/Hero_Section.webm",
     category: "Blog",
     title: "Analyzing Tokyo and Yokkaichi Real Estate",
     description:
@@ -18,7 +18,7 @@ const RESOURCES = [
     cta: "Read the Blog",
   },
   {
-    video: "/assets/images/Dev_Doc.mp4",
+    video: "/assets/images/Dev_Doc.webm",
     category: "Documentation",
     title: "Developer Documentation",
     description:
@@ -33,7 +33,7 @@ export default function ResourcesSection() {
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-14" data-aos="fade-up">
           <span className="inline-flex items-center gap-2 bg-blue-50 text-blue-btn border border-blue-200 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-6">
-            <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
+            <span className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse-dot" />
             Resources
           </span>
           <h2 className="text-4xl md:text-5xl font-bold text-slate-900">

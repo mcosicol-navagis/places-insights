@@ -4,16 +4,18 @@ import { Fragment, useState, useEffect, useRef } from "react";
 import { AnimatePresence, motion, type Variants } from "motion/react";
 
 const QUESTIONS = [
-  "Where are my high-intent customers? ",
-  "Which markets have the best expansion potential? ",
-  "How does foot traffic vary by season? ",
-  "Where should we open our next location? ",
-  "How do competitor locations affect our performance? ",
-  "What demographics surround my top-performing stores? ",
-  "Which areas are underserved by our category? ",
-  "What drives conversion at our best sites? ",
-  "How fresh is our view of the competitive landscape? ",
-  "Where is real market opportunity hiding in our data? ",
+  " Where are the next commercial hotspots? ",
+  " Where are the development gaps? ",
+  "  Do nearby POI ratings impact store revenue? ",
+  " Where is nightlife foot traffic highest? ",
+  " Which delivery markets lack our cuisine? ",
+  " Are franchise sites optimized for local operating hours? ",
+  " Where will ATMs capture peak commercial traffic? ",
+  "  Where are the unbanked commercial corridors? ",
+  " Which hotels are closest to top attractions? ",
+  " Do local ad campaigns match real-world density? ",
+  " What is our exposure in high-risk zones? ",
+  " How do we analyze trends without exposing sales data? ",
 ];
 
 const INTERVAL = 4000;
