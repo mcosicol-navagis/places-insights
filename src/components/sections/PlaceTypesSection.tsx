@@ -94,7 +94,7 @@ function MarqueeRow({
 
 export default function PlaceTypesSection() {
   return (
-    <section className="bg-gradient-to-b h-screen from-white to-blue-50 py-32">
+    <section className="bg-gradient-to-b from-white to-blue-50 py-24 md:py-28">
       <div
         className="max-w-4xl mx-auto text-center px-6 mb-14"
         data-aos="fade-up"
@@ -104,10 +104,10 @@ export default function PlaceTypesSection() {
           Rich Attributes
         </span>
         <h2 className="text-4xl md:text-5xl font-bold mb-6">
-          <span className="text-blue-btn">300+ Place</span>{" "}
+          <span className="text-blue-btn">480+ Place</span>{" "}
           <span className="text-slate-900">Types Supported</span>
         </h2>
-        <p className="text-slate-500 text-lg">
+        <p className="text-slate-500 text-xl">
           Go beyond generic labels to pinpoint specific business categories,
           identifying exactly how specialized niche markets impact your bottom
           line.

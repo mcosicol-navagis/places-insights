@@ -100,16 +100,21 @@ export default function QuestionFlip() {
 
   return (
     <div ref={sectionRef} className="flex justify-center">
-      <div className="bg-gradient-to-r from-blue-50 via-blue-50 to-white rounded-2xl px-8 py-5 shadow-xl border border-slate-200 inline-flex items-center max-w-full overflow-hidden">
-        {/* Width-animating container */}
+      <div className="bg-gradient-to-r from-blue-50 via-blue-50 to-white rounded-2xl px-6 sm:px-8 py-5 shadow-xl border border-slate-200 flex md:inline-flex items-center justify-center w-full md:w-auto max-w-full overflow-visible md:overflow-hidden">
+        {/*
+          Wrapping/overflow/width here are plain CSS (mobile-first Tailwind
+          classes), never JS-conditioned — that's the whole point: the
+          `isMobile` state defaults to false until an effect runs after first
+          paint, so gating safety-critical layout on it left an unsafe
+          (nowrap + clipped) flash on real mobile devices. A CSS media query
+          is correct from the very first paint, no JS timing involved.
+          Framer Motion's width animation is purely a desktop nicety layered
+          on top via `animate`.
+        */}
         <motion.span
-          animate={{ width: isMobile ? undefined : containerWidth }}
+          animate={isMobile ? undefined : { width: containerWidth }}
           transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
-          style={{
-            display: "inline-block",
-            overflow: "hidden",
-            whiteSpace: isMobile ? "normal" : "nowrap",
-          }}
+          className="inline-block w-full md:w-auto whitespace-normal md:whitespace-nowrap overflow-visible md:overflow-hidden text-center"
         >
           <AnimatePresence mode="wait">
             <motion.span

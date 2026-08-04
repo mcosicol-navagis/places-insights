@@ -23,7 +23,7 @@ const POINTS = [
 export default function ConvictionSection() {
   return (
     <section
-      className="relative h-screen overflow-hidden"
+      className="relative flex justify-center overflow-hidden"
       style={{
         background: "linear-gradient(135deg, #1E5FC7 0%, #0D2B5C 100%)",
       }}
@@ -36,7 +36,7 @@ export default function ConvictionSection() {
         }}
       />
 
-      <div className="relative max-w-7xl mx-auto px-8 py-12 md:px-16 md:py-24 grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-12 items-center">
+      <div className="relative max-w-7xl mx-auto px-6 py-24 md:py-28 grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-12 items-center">
         <div>
           <span
             className="inline-flex items-center gap-2 bg-white/10 text-blue-100 border border-white/20 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-6"
@@ -68,14 +68,17 @@ export default function ConvictionSection() {
             data-aos="fade-right"
             data-aos-delay="300"
           >
-            <button className="inline-flex items-center gap-2 bg-white text-blue-btn font-semibold px-8 py-4 rounded-xl transition-all duration-300 ease-out hover:bg-blue-50 hover:-translate-y-1 hover:shadow-[0_12px_24px_-8px_rgba(0,0,0,0.35)]">
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 bg-white text-blue-btn font-semibold px-8 py-4 rounded-xl transition-all duration-300 ease-out hover:bg-blue-50 hover:-translate-y-1 hover:shadow-[0_12px_24px_-8px_rgba(0,0,0,0.35)]"
+            >
               Start Building
               <Icon icon="mdi:arrow-right" className="text-xl" />
-            </button>
+            </a>
           </span>
         </div>
 
-        <div className="grid grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {POINTS.map((p, i) => (
             <SpotlightCard
               key={p.text}
