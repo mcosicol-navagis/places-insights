@@ -6,7 +6,8 @@ import "react-phone-number-input/style.css";
 import { useUtmTracker } from "@/hooks/useUtmTracker";
 
 const APPSCRIPT_URL =
-  "https://script.google.com/macros/s/AKfycbz1hfZ1mCI9hvpwOLnCwBZQie0naOm6_yh7zEfyC97XfEP_Qe3nJ6-eqgCL-rguBVap/exec";
+  "https://script.google.com/macros/s/AKfycbwiNKFFc4UmszL59UDgWe1N8UPnLWjJ4YFqFDZw3WDKjFO0BdFtqP8ZoIubglX6sxBOaA/exec";
+//DEV "https://script.google.com/macros/s/AKfycbz1hfZ1mCI9hvpwOLnCwBZQie0naOm6_yh7zEfyC97XfEP_Qe3nJ6-eqgCL-rguBVap/exec";
 
 const RECAPTCHA_SITE_KEY = "6Le6-W4tAAAAAGWP5OcngWxbvnsi9AIed5dnuQYu";
 
